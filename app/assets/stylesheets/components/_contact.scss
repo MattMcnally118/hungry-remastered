@@ -1,0 +1,59 @@
+.contact-card {
+  background-color: $bg-green;
+  color: $accent-yellow;
+  padding: 3rem;
+  height: 100vh;
+  width: 100vw;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  position: relative;
+
+  h1 {
+    text-align: center;
+    font-family: $headers-font;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    border-bottom: 2px solid $accent-yellow;
+    padding-bottom: 0.5rem;
+    display: inline-block;
+    margin-left: 2rem;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    margin-bottom: 1.2rem;
+
+    i {
+      font-size: 1.2rem;
+      margin-top: 0.25rem;
+      color: lighten($accent-yellow, 10%);
+    }
+
+    p {
+      font-size: 1rem;
+      margin: 0;
+    }
+
+    a {
+      color: lighten($accent-yellow, 5%);
+      text-decoration: underline;
+
+      &:hover {
+        text-decoration: none;
+        color: white;
+      }
+    }
+  }
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn ease-in 1s forwards;
+  animation-delay: 0.3s;
+}
+
+@keyframes fadeIn {
+  0%   { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}

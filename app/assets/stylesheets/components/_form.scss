@@ -1,0 +1,165 @@
+
+.form-container {
+  background-color: $card-bg;
+  padding: 30px;
+  height:100%;
+}
+
+input[type="text"],
+input[type="number"],
+input[type="email"],
+input[type="search"],
+select,
+textarea {
+  border-radius: 0.75rem !important;
+  padding: 0.75rem;
+  background-color: $card-bg !important;
+  border: 1px solid lighten($accent-green, 30%) !important;
+  color: $text !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+
+  &:focus {
+    outline: none;
+    border-color: $accent-green !important;
+    box-shadow: 0 0 0 3px rgba(124, 156, 135, 0.2) !important;
+  }
+}
+
+
+.form-card {
+  background-color: $card-bg;
+  border-radius: 1rem;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.12);
+  overflow: hidden;
+  max-width: 500px;
+  width: 100%;
+  margin: 0 auto;
+  color: $text;
+  display: flex;
+  flex-direction: column;
+  margin-bottom:40px;
+  padding: 1rem;
+}
+
+.form-card-header {
+  background-color: $bg-green;
+  color: white;
+  padding: 1.25rem 1.5rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  border-top-left-radius: 1rem;
+  border-top-right-radius: 1rem;
+}
+
+.form-card-body {
+  padding: 2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(246, 243, 238, 0.95);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+
+  &.active {
+    display: flex;
+    opacity: 1;
+  }
+}
+
+.loading-content {
+  text-align: center;
+  font-family: $body-font;
+  color: $text;
+}
+
+.loading-heading {
+  font-family: $headers-font;
+  font-size: 1.8rem;
+  color: $bg-green;
+  margin-bottom: 2rem;
+
+  .icon {
+    margin-right: 0.5rem;
+    font-size: 1.5rem;
+  }
+}
+
+.spinner {
+  margin: 0 auto;
+  width: 60px;
+  height: 60px;
+  border: 6px solid transparent;
+  border-top: 6px solid #B6CBB1;
+  border-right: 6px solid #D3DDCE;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  box-shadow: 0 0 12px rgba(182, 203, 177, 0.4), 0 0 20px rgba(211, 221, 206, 0.3);
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-text {
+  margin-top: 1.2rem;
+  font-size: 1rem;
+  color: $text-muted;
+}
+
+
+
+input::placeholder,
+textarea::placeholder {
+  color: $text-muted;
+  font-style: italic;
+}
+
+
+.pill-option {
+  display: inline-block;
+  margin: 0.25rem;
+
+  input[type="radio"] {
+    display: none;
+  }
+
+  label {
+    display: inline-block;
+    padding: 0.5rem 1.2rem;
+    border-radius: 2rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: $pills-green;
+    color: $text;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+  }
+
+  input[type="radio"]:checked + label {
+    background-color: $accent-green;
+    color: white;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+  }
+
+  label:hover {
+    background-color: lighten($accent-green, 20%);
+  }
+}
+
+select.form-select {
+  cursor: pointer;
+  background-color: $accent-green;
+}
